@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
+<html lang="it"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuova Scheda - VigoneTech Team</title>
+    <!-- Usa la favicon che hai già sul sito -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <style>
         * {
@@ -14,11 +13,12 @@
         }
 
         body {
+            /* Carica lo sfondo bck.png dalla stessa cartella */
             background-image: url('bck.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-color: #121212;
+            background-color: #121212; /* Colore di riserva se bck.png non carica */
             height: 100vh;
             display: flex;
             flex-direction: column;
@@ -28,6 +28,7 @@
             overflow: hidden;
         }
 
+        /* Leggera patinatura scura per garantire che il testo si legga su qualsiasi sfondo */
         .overlay {
             position: absolute;
             inset: 0;
@@ -48,6 +49,7 @@
             gap: 28px;
         }
 
+        /* Intestazione */
         .header {
             display: flex;
             align-items: center;
@@ -67,6 +69,7 @@
             letter-spacing: 0.5px;
         }
 
+        /* Barra di ricerca */
         .search-box {
             width: 100%;
             display: flex;
@@ -123,6 +126,7 @@
             transform: scale(0.96);
         }
 
+        /* Pulsante Cerca Google */
         .btn-search {
             background: #ffffff;
             color: #1a1a1a;
@@ -132,6 +136,7 @@
             background: #e6e6e6;
         }
 
+        /* Pulsante AI Mode Google */
         .btn-ai {
             background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
             color: #ffffff;
@@ -142,6 +147,7 @@
             filter: brightness(1.1);
         }
 
+        /* Collegamenti rapidi sotto la barra */
         .shortcuts {
             display: flex;
             gap: 20px;
@@ -191,32 +197,37 @@
     <div class="overlay"></div>
 
     <div class="container">
+        <!-- Titolo con favicon -->
         <div class="header">
             <img src="favicon.ico" alt="Logo VigoneTech">
             <h1>VigoneTech Search</h1>
         </div>
 
-        <form class="search-box" id="searchForm">
-            <input type="text" id="searchInput" placeholder="Cerca su Google o chiedi all'AI..." autocomplete="off" autofocus>
+        <!-- Barra di ricerca -->
+        <form class="search-box" id="searchForm" action="https://google.com" method="GET">
+            <input type="text" id="searchInput" name="q" placeholder="Cerca su Google o chiedi all'AI..." autocomplete="off" autofocus="" required="">
             <div class="buttons">
-                <button type="submit" class="btn-search" title="Cerca">
+                <button type="submit" class="btn-search" title="Cerca su Google">
                     Cerca
                 </button>
-                <button type="button" class="btn-ai" id="aiModeBtn" title="Apri in AI Mode">
+                <button type="button" class="btn-ai" id="aiModeBtn" title="Apri in Google AI Mode">
                     ✨ AI Mode
                 </button>
             </div>
         </form>
 
+        <!-- Collegamenti rapidi -->
         <div class="shortcuts">
+            <!-- Link Canale YouTube -->
             <a href="https://youtube.com" target="_blank" class="shortcut-card">
                 <svg viewBox="0 0 24 24" fill="#FF0000">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
                 </svg>
                 <span>Canale YouTube</span>
             </a>
 
-            <a href="https://github.io" class="shortcut-card">
+            <!-- Link Portale VigoneTech Team -->
+            <a href="https://vigonetechteam-bit.github.io/VigoneTech-Team" class="shortcut-card">
                 <img src="favicon.ico" alt="VigoneTech Logo">
                 <span>VigoneTech Team</span>
             </a>
@@ -228,41 +239,18 @@
     </div>
 
     <script>
-        // =========================================================================
-        // QUI PUOI METTERE I LINK CHE VUOI USANDO "%" AL POSTO DELLA RICERCA
-        // =========================================================================
-        const LINK_RICERCA = "https://www.google.com/search?q=%";
-        const LINK_AI_MODE = "https://www.google.com/search?q=ciao&sca_esv=8c048e1c1e3f286e&sxsrf=AKL5yDgf22gxOuK_7nL9mnZbDejmiKlndw%3A1795889232041&source=hp&ei=UBgLa--yAZ_Q2roP66TSYQ&iflsig=AHSINFcAAAAAawsmYPCTt9mgRgCZ9921Zg6XfDOtbeqB&udm=50&ved=2ahUKEwjvmuzdoKuYAxUfqFYBHWuSNAwQ4dUDegQIABAe&uact=5&oq=ciao&gs_lp=EhBnd3Mtd2l6LW1vZGVsZXNzIgRjaWFvMhEQABiABBixAxiDARieBhjwBTIREAAYgAQYsQMYgwEYngYY8AUyDhAAGIAEGLEDGJ4GGPAFMg4QABiABBixAxieBhjwBTIOEAAYgAQYsQMYngYY8AVItBNQjQtY-A5wAHgAkAEAmAFXoAG7AqoBATW4AQPIAQD4AQGYAgWgAuMCqAIDwgIREAAYygYYngYY8AUY6gIYtALCAhQQABiABBiKBRixAxiDARieBhjwBcICCxAAGIAEGJ4GGPAFmANpkgcDNC4xoAeFOrIHAzQuMbgH4wLCBwcwLjIuMi4xyAcTgAgB&sclient=gws-wiz-modeless&aep=107&cs=1&mstk=AUtExfDysPl1L7pdmJomSz4J3Z_-CsWAsL6z_7tYPBMS_0Fnd55N7y5NQfwoMmvWSCy0fgoy7ayyrWl7s__ZpDAxIbQeRaSnZAn3po1UdT_62mm2eCcE90QYQriqt5yVax4dbqADBoNigT5Tykh8tNQFfYIJx_noJthmuL0&csuir=1";
-        // =========================================================================
-
-        function formattaQuery(testo) {
-            return testo
-                .trim()
-                .split(/\s+/)
-                .map(parola => encodeURIComponent(parola))
-                .join('+');
-        }
-
-        // Gestione tasto Cerca / Invio
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const queryFormattata = formattaQuery(document.getElementById('searchInput').value);
-            if (queryFormattata) {
-                window.location.href = LINK_RICERCA.replace('%', queryFormattata);
-            }
-        });
-
-        // Gestione pulsante AI Mode
+        // Gestione pulsante AI Mode di Google (parametro udm=50)
         document.getElementById('aiModeBtn').addEventListener('click', function() {
-            const queryFormattata = formattaQuery(document.getElementById('searchInput').value);
-            if (queryFormattata) {
-                window.location.href = LINK_AI_MODE.replace('%', queryFormattata);
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.location.href = 'https://google.com?q=' + encodeURIComponent(query) + '&udm=50';
             } else {
-                // Se la barra è vuota, toglie il "%" per aprire la pagina base
-                window.location.href = LINK_AI_MODE.replace('%', '');
+                // Se la barra è vuota, apre direttamente la schermata AI Mode
+                window.location.href = 'https://google.com?udm=50';
             }
         });
     </script>
 
-</body>
-</html>
+
+
+</body></html>
